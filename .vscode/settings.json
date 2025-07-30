@@ -1,0 +1,10 @@
+{
+    "files.associations": {
+        "include.h": "c",
+        "ui_home.h": "c",
+        "lv_pingfang_font_60.h": "c",
+        "chrono": "c",
+        "list": "c",
+        "ctype.h": "c"
+    }
+}
