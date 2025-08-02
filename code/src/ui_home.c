@@ -15,7 +15,10 @@ static void photo_app_event_handler(lv_event_t *e)
     ui_app_photo_create();
 }
 
-
+static void ui_2048_event_handler(lv_event_t *e)
+{
+    ui_2048_create();
+}
 
 void ui_home_create()
 {
@@ -62,4 +65,16 @@ void ui_home_create()
     lv_obj_set_style_text_color(app3_label, lv_color_white(), 0);
     lv_label_set_text(app3_label, "Video");
     lv_obj_align_to(app3_label, app3_img, LV_ALIGN_OUT_BOTTOM_MID, 0, -5);
+
+    lv_obj_t *game_2048 = lv_image_create(bg_img);
+    lv_image_set_src(game_2048, &logo_2048);
+    lv_obj_set_size(game_2048, 100, 100);
+    lv_obj_align_to(game_2048, app3_img, LV_ALIGN_OUT_RIGHT_MID, 20, 0);
+    lv_obj_add_flag(game_2048, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_event_cb(game_2048, ui_2048_event_handler, LV_EVENT_CLICKED, NULL);
+    lv_obj_t *game_2048_label = lv_label_create(bg_img);
+    lv_obj_set_style_text_font(game_2048_label, &lv_pingfang_font_20, 0);
+    lv_obj_set_style_text_color(game_2048_label, lv_color_white(), 0);
+    lv_label_set_text(game_2048_label, "2048");
+    lv_obj_align_to(game_2048_label, game_2048, LV_ALIGN_OUT_BOTTOM_MID, 0, -5);
 }

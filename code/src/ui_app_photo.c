@@ -4,7 +4,7 @@ static int photo_index = 1; // 当前图片索引
 static lv_obj_t *full_png = NULL; // 全屏显示的图片对象
 static lv_obj_t *top_btn_cont = NULL; // 顶部按钮容器
 
-
+// 关闭应用事件处理
 static void close_event_cb()
 {
     printf("关闭相册应用\n");
@@ -22,6 +22,7 @@ static void close_event_cb()
    
 }
 
+// 最小化事件处理
 static void minimize_event_cb()
 {
     //关闭最大图片显示
@@ -33,6 +34,7 @@ static void minimize_event_cb()
     printf("最小化相册应用\n");
 }
 
+// 最大化事件处理
 static void maximize_event_cb()
 {
     printf("DEBUG: 点击最大化按钮，打开第一张大图\n");
@@ -40,6 +42,7 @@ static void maximize_event_cb()
     show_fullscreen_photo(1);
 }
 
+// 点击大图事件处理
 static void photo_click_event_cb(lv_event_t *e)
 {
     //点击缩略图后显示大图
@@ -49,6 +52,7 @@ static void photo_click_event_cb(lv_event_t *e)
     show_fullscreen_photo(photo_index + 1);
 }
 
+// 缩略图点击事件处理
 static void zoom_out_photo(lv_event_t *e)
 {
     int clicked_index = (int)(intptr_t)lv_event_get_user_data(e);
@@ -56,6 +60,7 @@ static void zoom_out_photo(lv_event_t *e)
     show_fullscreen_photo(clicked_index);
 }
 
+// 显示全屏大图
 void show_fullscreen_photo(int index)
 {
     if (index < 1) index = 11;    // 循环到最后一张
@@ -81,7 +86,7 @@ void show_fullscreen_photo(int index)
     lv_obj_move_foreground(top_btn_cont);  // 保证按钮在最顶层
 }
 
-
+// 创建相册应用界面
 void ui_app_photo_create()
 {
     lv_obj_t *scr = lv_obj_create(lv_screen_active());

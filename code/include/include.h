@@ -19,6 +19,7 @@
 #include "app_music.h"
 #include "app_video.h"
 #include "app_photo.h"
+#include "logo_2048.h"
 #include "lv_pingfang_font_20.h"
 #include "lv_pingfang_font_30.h"
 #include "lv_pingfang_font_60.h"
@@ -27,6 +28,7 @@
 #include "ui_app_music.h"
 #include "ui_app_video.h"
 #include "ui_app_photo.h"
+#include "ui_2048.h"
 
 
 

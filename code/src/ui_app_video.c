@@ -153,6 +153,7 @@ static void next_video_event_cb(lv_event_t* e)
     }
 }
 
+// 创建视频播放界面
 static void ui_video_playing_create()
 {
     // 创建黑色遮罩背景
@@ -225,6 +226,7 @@ static void ui_video_playing_create()
     lv_obj_center(next_label);
 }
 
+// 播放视频事件处理
 static void play_video_event_cb(lv_event_t* e)
 {
     // 如果视频正在播放,则删除正在播放的界面
@@ -301,6 +303,7 @@ static void play_video_event_cb(lv_event_t* e)
     }
 }
 
+// 音量滑块事件处理
 static void volume_toggle_event_cb(lv_event_t* e)
 {
     volume_slider_visible = !volume_slider_visible;
@@ -344,6 +347,7 @@ static void volume_slider_event_cb(lv_event_t* e)
     printf("音量设置为: %d%%\n", vol);
 }
 
+// 关闭视频播放界面
 static void close_event_cb()
 {
     printf("关闭视频播放界面\n");
@@ -383,6 +387,7 @@ static void close_event_cb()
     ui_home_create();
 }
 
+// 最小化事件处理
 static void minimize_event_cb()
 {
     printf("最小化/退出视频播放\n");
@@ -422,7 +427,7 @@ static void minimize_event_cb()
     ui_app_video_create();  // 返回视频界面
 }
 
-
+// 创建主界面
 void ui_app_video_create()
 {
     //kill后台音乐进程
